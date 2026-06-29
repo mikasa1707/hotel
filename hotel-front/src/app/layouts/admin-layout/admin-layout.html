@@ -1,0 +1,68 @@
+<div class="admin-shell" [class.sidebar-collapsed]="sidebarCollapsed">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo">
+        <i class="fa-solid fa-hotel"></i>
+      </div>
+
+      @if (!sidebarCollapsed) {
+        <div>
+          <h2>Hotel</h2>
+          <span>Manager</span>
+        </div>
+      }
+    </div>
+
+    <nav class="sidebar-menu">
+      @for (item of menuItems; track item.route) {
+        <a
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          <i [class]="item.icon"></i>
+
+          @if (!sidebarCollapsed) {
+            <span>{{ item.label }}</span>
+          }
+        </a>
+      }
+    </nav>
+
+    <button class="logout-btn" type="button" (click)="logout()">
+      <i class="fa-solid fa-right-from-bracket"></i>
+
+      @if (!sidebarCollapsed) {
+        <span>Déconnexion</span>
+      }
+    </button>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="toggle-btn" type="button" (click)="toggleSidebar()">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div class="topbar-title">
+        <h1>Administration</h1>
+        <p>Gestion complète de l’hôtel</p>
+      </div>
+
+      <div class="user-box">
+        <div class="avatar">
+          {{ user?.prenom?.charAt(0) || 'A' }}
+        </div>
+
+        <div class="user-info">
+          <strong>{{ user?.prenom || 'Admin' }} {{ user?.nom || '' }}</strong>
+          <span>{{ user?.role || 'ADMIN' }}</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="content">
+      <router-outlet />
+    </section>
+  </main>
+</div>

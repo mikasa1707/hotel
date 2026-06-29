@@ -1,0 +1,270 @@
+<!-- HEADER -->
+<div class="page-header w-100 mb-4">
+  <div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body d-flex justify-content-between align-items-center">
+      <div>
+        <h2 class="fw-bold mb-1">Gestion des réservations</h2>
+        <p class="text-muted mb-0">Administration complète des réservations</p>
+      </div>
+
+      <div class="d-flex gap-2">
+        <button class="btn btn-outline-dark rounded-pill">
+          <i class="fa-solid fa-calendar-day me-2"></i>Aujourd'hui
+        </button>
+
+        <button class="btn btn-primary rounded-pill px-4" (click)="openCreate()">
+          <i class="fa-solid fa-plus me-2"></i>Ajouter
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="row g-3 mb-4">
+  <div class="col-lg-3">
+    <div class="card border-0 shadow-sm rounded-4 h-100">
+      <div class="card-body d-flex justify-content-between">
+        <div>
+          <div class="text-muted small">Réservations actives</div>
+          <h3 class="fw-bold mb-0">{{ reservationsActivesCount }}</h3>
+        </div>
+        <div class="icon-box bg-primary-subtle"><i class="fa-solid fa-calendar-check"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-3">
+    <div class="card border-0 shadow-sm rounded-4 h-100">
+      <div class="card-body d-flex justify-content-between">
+        <div>
+          <div class="text-muted small">Clients présents</div>
+          <h3 class="fw-bold mb-0">{{ clientsPresentsCount }}</h3>
+        </div>
+        <div class="icon-box bg-success-subtle"><i class="fa-solid fa-bed"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-3">
+    <div class="card border-0 shadow-sm rounded-4 h-100">
+      <div class="card-body d-flex justify-content-between">
+        <div>
+          <div class="text-muted small">Arrivées aujourd’hui</div>
+          <h3 class="fw-bold mb-0">{{ arrivalsTodayCount }}</h3>
+        </div>
+        <div class="icon-box bg-warning-subtle"><i class="fa-solid fa-right-to-bracket"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-3">
+    <div class="card border-0 shadow-sm rounded-4 h-100">
+      <div class="card-body d-flex justify-content-between">
+        <div>
+          <div class="text-muted small">Overstay</div>
+          <h3 class="fw-bold text-danger mb-0">{{ overstayCount }}</h3>
+        </div>
+        <div class="icon-box bg-danger-subtle">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<ul class="nav nav-pills mb-4 gap-2">
+  <li class="nav-item">
+    <button
+      class="nav-link rounded-pill px-4"
+      [class.active]="tab === 'actives'"
+      (click)="changeTab('actives')"
+    >
+      Réservations actives
+    </button>
+  </li>
+
+  <li class="nav-item">
+    <button
+      class="nav-link rounded-pill px-4"
+      [class.active]="tab === 'historique'"
+      (click)="changeTab('historique')"
+    >
+      Historique
+    </button>
+  </li>
+</ul>
+
+<!-- TABLE -->
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+  <!-- SEARCH -->
+  <div class="card-header bg-white border-0 py-3">
+    <div class="row g-3">
+      <div class="col-lg-5">
+        <div class="position-relative">
+          <i
+            class="fa-solid fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"
+          ></i>
+          <input
+            type="text"
+            class="form-control rounded-pill ps-5"
+            placeholder="Rechercher client, chambre..."
+            [(ngModel)]="searchText"
+          />
+        </div>
+      </div>
+
+      <div class="col-lg-3">
+        <select class="form-select rounded-pill" [(ngModel)]="statutFilter">
+          <option value="">Tous les statuts</option>
+          <option [value]="ReservationStatut.CONFIRMEE">Confirmée</option>
+          <option [value]="ReservationStatut.CHECK_IN">Check-in</option>
+          <option [value]="ReservationStatut.TERMINEE">Terminée</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Date</th>
+          <th>Client</th>
+          <th>Séjour</th>
+          <th>Chambre</th>
+          <th>Montant</th>
+          <th>Statut</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (
+          reservation of paginatedReservations
+            | globalFilter: searchText : ['client.nom', 'client.prenom', 'chambre.numero']
+            | globalSort: sortKey : sortOrder;
+          track reservation.id
+        ) {
+          <tr
+            [class.table-danger]="reservation.isLate"
+            [class.table-warning]="reservation.isTodayArrival"
+          >
+            <td>
+              <div class="fw-semibold">{{ reservation.createdAt | date: 'dd/MM/yyyy' }}</div>
+              <small class="text-muted">{{ reservation.createdAt | date: 'HH:mm' }}</small>
+            </td>
+
+            <td>
+              <div class="d-flex align-items-center gap-3">
+                <div class="avatar-circle">{{ reservation.client.nom?.charAt(0) }}</div>
+                <div>
+                  <div class="fw-semibold">
+                    {{ reservation.client.nom }} {{ reservation.client.prenom }}
+                  </div>
+                  <small class="text-muted">{{ reservation.client.telephone }}</small>
+                </div>
+              </div>
+            </td>
+
+            <td>
+              <div class="fw-semibold">
+                {{ reservation.dateArrivee | date: 'dd/MM/yyyy' }} →
+                {{ reservation.dateDepart | date: 'dd/MM/yyyy' }}
+              </div>
+              <small class="text-muted">{{ reservation.nbNuits }} nuit(s)</small>
+            </td>
+
+            <td>
+              <div class="fw-semibold">Chambre {{ reservation.chambre.numero }}</div>
+              <small class="text-muted">{{ reservation.chambre.type }}</small>
+            </td>
+
+            <td>
+              <strong>{{ reservation.montantTotal | number: '1.0-0' }} Ar</strong>
+            </td>
+
+            <td>
+              @if (reservation.isLate) {
+                <span class="badge bg-danger rounded-pill px-3 py-2">OVERSTAY</span>
+              } @else {
+                <span
+                  class="badge rounded-pill px-3 py-2"
+                  [ngClass]="{
+                    'bg-primary': reservation.statut === ReservationStatut.CONFIRMEE,
+                    'bg-success': reservation.statut === ReservationStatut.CHECK_IN,
+                    'bg-secondary': reservation.statut === ReservationStatut.EN_ATTENTE,
+                    'bg-dark': reservation.statut === ReservationStatut.TERMINEE,
+                    'bg-danger': reservation.statut === ReservationStatut.ANNULEE,
+                  }"
+                >
+                  {{ reservation.statut }}
+                </span>
+              }
+            </td>
+
+            <td>
+              <div class="d-flex gap-2 justify-content-end">
+                <button
+                  class="btn btn-sm rounded-circle btn-success"
+                  (click)="checkIn(reservation.id)"
+                  [disabled]="reservation.statut !== ReservationStatut.CONFIRMEE"
+                >
+                  <i class="fa-solid fa-right-to-bracket"></i>
+                </button>
+
+                <button
+                  class="btn btn-sm rounded-circle btn-warning"
+                  (click)="checkOut(reservation.id)"
+                  [disabled]="reservation.statut !== ReservationStatut.CHECK_IN"
+                >
+                  <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+
+                <button class="btn btn-sm rounded-circle btn-light" (click)="edit(reservation)">
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+
+                <button
+                  class="btn btn-sm rounded-circle btn-danger"
+                  (click)="remove(reservation.id)"
+                >
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="card-footer bg-white border-0 py-3">
+    <div class="d-flex justify-content-between align-items-center">
+      <div class="text-muted small">{{ filteredReservations.length }} réservation(s)</div>
+
+      <div class="d-flex gap-2">
+        <button
+          class="btn btn-sm rounded-circle btn-light"
+          (click)="prevPage()"
+          [disabled]="page === 1"
+        >
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <div class="px-3 align-self-center">{{ page }} / {{ totalPages || 1 }}</div>
+
+        <button
+          class="btn btn-sm rounded-circle btn-light"
+          (click)="nextPage()"
+          [disabled]="page === totalPages"
+        >
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

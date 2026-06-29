@@ -1,0 +1,75 @@
+<div class="row g-4">
+
+  <div class="col-md-3">
+    <div class="stat-card">
+      <h2>{{ data?.totalReservations || 0 }}</h2>
+      <p>Réservations</p>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="stat-card">
+      <h2>{{ data?.totalClients || 0 }}</h2>
+      <p>Clients</p>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="stat-card">
+      <h2>{{ data?.chambresOccupees || 0 }}</h2>
+      <p>Chambres occupées</p>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="stat-card">
+      <h2>{{ data?.chiffreAffaires || 0 }} €</h2>
+      <p>Chiffre d'affaires</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="row mt-4 g-4">
+
+  <div class="col-lg-5">
+    <div class="dashboard-card">
+
+      <h4>Occupation chambres</h4>
+
+      <canvas baseChart [data]="chartData" [type]="chartType" >
+      </canvas>
+
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="dashboard-card">
+
+      <h4>Informations système</h4>
+
+      <div class="info-item">
+        <span>Factures impayées</span>
+        <strong>
+          {{ data?.facturesNonPayees || 0 }}
+        </strong>
+      </div>
+
+      <div class="info-item">
+        <span>Commandes nouvelles</span>
+        <strong>
+          {{ data?.commandesNouvelles || 0 }}
+        </strong>
+      </div>
+
+      <div class="info-item">
+        <span>Stock faible</span>
+        <strong>
+          {{ data?.stockBas || 0 }}
+        </strong>
+      </div>
+
+    </div>
+  </div>
+
+</div>

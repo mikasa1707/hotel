@@ -1,0 +1,44 @@
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  h2 {
+    margin: 0;
+    font-weight: 800;
+  }
+
+  p {
+    margin: 4px 0 0;
+    color: #64748b;
+  }
+}
+
+.room-image {
+  width: 50px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.preview-image {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.table td,
+.table th {
+  vertical-align: middle;
+}
+
+.card-footer {
+  position: sticky;
+  bottom: 0;
+
+  background: white;
+
+  z-index: 20;
+}

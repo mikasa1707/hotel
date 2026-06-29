@@ -1,0 +1,16 @@
+.chambres-scroll {
+  max-height: 500px; // hauteur fixe
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding-right: 4px;
+}
+
+.chambres-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chambres-scroll::-webkit-scrollbar-thumb {
+  background: #bbb;
+  border-radius: 10px;
+}

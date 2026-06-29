@@ -1,0 +1,60 @@
+<div class="login-page">
+  <div class="login-card">
+    <div class="brand">
+      <div class="brand-icon">
+        <i class="fa-solid fa-hotel"></i>
+      </div>
+      <h1>Hotel Manager</h1>
+      <p>Connexion espace administration</p>
+    </div>
+
+    @if (error) {
+      <div class="alert alert-danger py-2">
+        {{ error }}
+      </div>
+    }
+
+    <form (ngSubmit)="submit()">
+      <div class="mb-3">
+        <label>Email</label>
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="fa-solid fa-envelope"></i>
+          </span>
+          <input
+            type="email"
+            class="form-control"
+            name="email"
+            [(ngModel)]="email"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label>Mot de passe</label>
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="fa-solid fa-lock"></i>
+          </span>
+          <input
+            type="password"
+            class="form-control"
+            name="password"
+            [(ngModel)]="password"
+            required
+          />
+        </div>
+      </div>
+
+      <button class="btn btn-primary w-100" type="submit" [disabled]="loading">
+        @if (loading) {
+          <span class="spinner-border spinner-border-sm me-2"></span>
+          Connexion...
+        } @else {
+          Se connecter
+        }
+      </button>
+    </form>
+  </div>
+</div>

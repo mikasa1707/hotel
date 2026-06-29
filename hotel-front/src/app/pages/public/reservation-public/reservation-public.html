@@ -1,0 +1,72 @@
+<div class="container py-5">
+  <div class="reservation-box">
+    <h1>Réserver une chambre</h1>
+
+    <div class="row g-3">
+      <div class="col-md-5">
+        <label>Date arrivée</label>
+
+        <input type="date" class="form-control" [(ngModel)]="dateDebut" />
+      </div>
+
+      <div class="col-md-5">
+        <label>Date départ</label>
+
+        <input type="date" class="form-control" [(ngModel)]="dateFin" />
+      </div>
+
+      <div class="col-md-2 d-flex align-items-end">
+        <button class="btn btn-primary w-100" (click)="rechercher()">Rechercher</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-5 g-4">
+    @for (chambre of chambres; track chambre.id) {
+      <div class="col-lg-4">
+        <div class="room-card">
+          <img [src]="'http://localhost:3000' + chambre.image" />
+
+          <div class="room-content">
+            <h3>Chambre {{ chambre.numero }}</h3>
+
+            <p>
+              {{ chambre.description }}
+            </p>
+
+            <div class="room-footer">
+              <strong> {{ chambre.prix }} € </strong>
+
+              <button class="btn btn-primary" (click)="reserver(chambre)">Réserver</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4 p-4">
+  <div class="d-flex justify-content-between mb-4">
+    <h2>Calendrier réservations</h2>
+    <div class="btn-group">
+      <button class="btn btn-outline-primary" (click)="view = CalendarView.Month">Mois</button>
+      <button class="btn btn-outline-primary" (click)="view = CalendarView.Week">Semaine</button>
+      <button class="btn btn-outline-primary" (click)="view = CalendarView.Day">Jour</button>
+    </div>
+  </div>
+  <mwl-calendar-month-view
+    *ngIf="view === CalendarView.Month"
+    [viewDate]="viewDate"
+    [events]="events"
+  >
+  </mwl-calendar-month-view>
+  <mwl-calendar-week-view
+    *ngIf="view === CalendarView.Week"
+    [viewDate]="viewDate"
+    [events]="events"
+  >
+  </mwl-calendar-week-view>
+  <mwl-calendar-day-view *ngIf="view === CalendarView.Day" [viewDate]="viewDate" [events]="events">
+  </mwl-calendar-day-view>
+</div>
